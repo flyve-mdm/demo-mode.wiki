@@ -1,0 +1,1 @@
+© [Teclib'](http://www.teclib-edition.com/en/) 2015-2017 | Documentation released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | **[Flyve MDM®](https://flyve-mdm.com)** 
