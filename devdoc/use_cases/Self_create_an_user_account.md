@@ -23,7 +23,7 @@ Answer :
 ```
 
 ### Instanciation of the user
-After a session token is acquired, the dashboard must create a user account.
+After a session token is acquired, the dashboard must create a user account. The property **_newsletter** must contain a non zero value to register the user in the newsletter.
 
 ```
 POST http://api.domain.com/PluginFlyvemdmdemoUser?session_token=83af7e620c83a50a18d3eac2f6ed05a3ca0bea62
@@ -37,7 +37,10 @@ Payload
   {
     "name": "emailaddress@domain.com",
     "password": "p@ssw0rd",
-    "password2": "p@ssw0rd"
+    "password2": "p@ssw0rd",
+    "firstname": "John",
+    "realname": "Doe",
+    "_newsletter": "1"
   }
 }
 ```
