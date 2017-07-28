@@ -22,7 +22,60 @@ Answer :
 }
 ```
 
+### Request a new captcha
+
+```
+POST http://api.domain.com/PluginFlyvemdmdemoCaptcha?session_token=83af7e620c83a50a18d3eac2f6ed05a3ca0bea62
+Content-Type: application/json
+```
+
+Answer if the request succeeds
+
+```
+200 OK
+```
+Answers if the request fails
+
+```
+400 Bad Request
+```
+
+```
+401 Unauthorized
+```
+
+
+Payload 
+
+```json
+{"input":
+  {
+    "a": "a"
+  }
+}
+```
+
+Note: 2017-07-28 it seems GLPI misbehaves if input is empty.
+
+Retain in memory the ID of the captcha returned in the answer. 
+
+It is possible to request new captchas before instanciating the user, in a quantity limit per period of time and per IP address. 
+
+### get the captcha picture
+
+```
+GET http://api.domain.com/PluginFlyvemdmdemoCaptcha/:id?user_token=45erjbudklq5865sdkjhjks
+Content-Type: application/json
+```
+
+Payload
+
+A RAW picture stream (JPEG) to be presented to the user as a Turing test. 
+
+Note: The API consumer may provide a captcha refresh feature to allow the user to change the captcha if it is too hard. However generation limitation rate occurs.
+
 ### Instanciation of the user
+
 After a session token is acquired, the dashboard must create a user account. The property **_newsletter** must contain a non zero value to register the user in the newsletter.
 
 ```
@@ -40,10 +93,15 @@ Payload
     "password2": "p@ssw0rd",
     "firstname": "John",
     "realname": "Doe",
-    "_newsletter": "1"
+    "_newsletter": "1",
+    "_plugin_flyvemdmdemo_captchas_id": "3",
+    "_answer": "wsad"
   }
 }
 ```
+
+* *_plugin_flyvemdmdemo_captchas_id* id the captcha ID generated previously
+* *_answer* is the answer to the captcha
 
 Answer :
 
@@ -89,8 +147,6 @@ Answer if the request fails
 ```
 400 Bad Request
 ```
-
-
 
 ### Logout after creation
 
